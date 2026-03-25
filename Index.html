@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chilly's Game Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    .game-container {
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      background: #1e293b;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    canvas {
+      background: black;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body><h1>🎮 Chilly's Game Hub</h1><!-- Click Game --><div class="game-container">
+  <h2>Click Speed Game</h2>
+  <p id="clicks">Clicks: 0</p>
+  <button onclick="clickGame()">Click Me</button>
+</div><!-- Guess Game --><div class="game-container">
+  <h2>Guess the Number</h2>
+  <input type="number" id="guessInput" placeholder="1-10">
+  <button onclick="guessGame()">Guess</button>
+  <p id="guessResult"></p>
+</div><!-- Mini Canvas Game --><div class="game-container">
+  <h2>Move the Square</h2>
+  <canvas id="gameCanvas" width="200" height="200"></canvas>
+  <p>Use arrow keys</p>
+</div><script>
+  // Click Game
+  let clickCount = 0;
+  function clickGame() {
+    clickCount++;
+    document.getElementById("clicks").innerText = "Clicks: " + clickCount;
+  }
+
+  // Guess Game
+  let randomNum = Math.floor(Math.random() * 10) + 1;
+  function guessGame() {
+    let guess = document.getElementById("guessInput").value;
+    let result = document.getElementById("guessResult");
+
+    if (guess == randomNum) {
+      result.innerText = "Correct!";
+      randomNum = Math.floor(Math.random() * 10) + 1;
+    } else {
+      result.innerText = "Wrong, try again";
+    }
+  }
+
+  // Canvas Game
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let x = 80;
+  let y = 80;
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "lime";
+    ctx.fillRect(x, y, 20, 20);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp") y -= 10;
+    if (e.key === "ArrowDown") y += 10;
+    if (e.key === "ArrowLeft") x -= 10;
+    if (e.key === "ArrowRight") x += 10;
+    draw();
+  });
+
+  draw();
+</script></body>
+</html>
